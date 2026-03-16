@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Soubhagya Green Initiative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nature: {
+                            50: '#f2f8f5',
+                            100: '#e1efe6',
+                            200: '#c4dfcf',
+                            300: '#99c7ac',
+                            400: '#69a883',
+                            500: '#478c64',
+                            600: '#346f4d',
+                            700: '#2b593f',
+                            800: '#244734',
+                            900: '#1e3b2c',
+                            950: '#0f2018',
+                        },
+                        earth: {
+                            100: '#f5f0e6',
+                            800: '#5c4d3c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif:['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-nature-50 text-nature-950 font-sans antialiased overflow-x-hidden selection:bg-nature-300 selection:text-nature-950">
+
+    <div id="cursor-glow" class="fixed w-64 h-64 rounded-full pointer-events-none z-0 opacity-40 blur-[80px] bg-nature-300 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out mix-blend-multiply"></div>
+    <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <nav class="fixed w-full z-50 transition-all duration-300 px-6 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-card rounded-2xl px-6 py-3">
+            <a href="#" class="flex items-center gap-2 group">
+                <i data-lucide="leaf" class="text-nature-600 group-hover:text-nature-500 transition-colors"></i>
+                <span class="font-serif font-semibold text-xl tracking-tight">Soubhagya Green</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#about" class="hover:text-nature-500 transition-colors">About</a>
+                <a href="#impact" class="hover:text-nature-500 transition-colors">Impact</a>
+                <a href="#gallery" class="hover:text-nature-500 transition-colors">Gallery</a>
+                <a href="#join" class="hover:text-nature-500 transition-colors">Join Us</a>
+            </div>
+            <a href="#join" class="bg-nature-800 text-nature-50 px-5 py-2 rounded-full text-sm font-medium hover:bg-nature-700 transition-all hover:shadow-lg hover:shadow-nature-500/30 transform hover:-translate-y-0.5">
+                Donate
+            </a>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Forest" class="w-full h-full object-cover opacity-90 hero-parallax transform scale-105">
+                <div class="absolute inset-0 bg-gradient-to-b from-nature-900/40 via-nature-900/20 to-nature-50"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white mt-16">
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight gsap-hero fade-up text-shadow-sm">
+                    Together We Can <br> <span class="text-nature-200 italic">Restore Nature</span>
+                </h1>
+                <p class="text-lg md:text-2xl text-nature-50/90 mb-10 max-w-3xl mx-auto font-light leading-relaxed gsap-hero fade-up delay-100">
+                    Join The Soubhagya Green Initiative to protect our forests, clean our rivers, and build a sustainable future for generations to come.
+                </p>
+                <div class="gsap-hero fade-up delay-200 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#join" class="bg-nature-50 text-nature-900 px-8 py-4 rounded-full font-medium text-lg hover:bg-white transition-all hover:shadow-xl hover:shadow-white/20 transform hover:-translate-y-1 flex items-center gap-2 group">
+                        Join the Movement
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-nature-800 gsap-hero fade-up delay-300">
+                <span class="text-sm font-medium tracking-widest uppercase">Scroll</span>
+                <div class="w-[1px] h-12 bg-nature-800/30 overflow-hidden relative">
+                    <div class="absolute top-0 w-full h-full bg-nature-800 animate-scroll-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20 section-header">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6 text-nature-900">Our Mission in Action</h2>
+                    <p class="text-nature-600 max-w-2xl mx-auto text-lg leading-relaxed">We believe in hands-on action. From urban streets to ancient forests, our community is dedicated to making a tangible impact.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-card p-8 rounded-3xl group hover:-translate-y-2 transition-all duration-500 feature-card">
+                        <div class="w-14 h-14 bg-nature-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-nature-500 group-hover:text-white text-nature-600">
+                            <i data-lucide="trees" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold mb-3">Tree Plantation</h3>
+                        <p class="text-nature-600 text-sm leading-relaxed">Restoring urban canopies and deforested areas to combat climate change and support biodiversity.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="glass-card p-8 rounded-3xl group hover:-translate-y-2 transition-all duration-500 feature-card delay-100">
+                        <div class="w-14 h-14 bg-nature-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-nature-500 group-hover:text-white text-nature-600">
+                            <i data-lucide="trash-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold mb-3">Street Cleaning</h3>
+                        <p class="text-nature-600 text-sm leading-relaxed">Organizing community drives to remove waste from our neighborhoods and create cleaner living spaces.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="glass-card p-8 rounded-3xl group hover:-translate-y-2 transition-all duration-500 feature-card delay-200">
+                        <div class="w-14 h-14 bg-nature-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-sky-500 group-hover:text-white text-sky-600">
+                            <i data-lucide="waves" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold mb-3">River Cleanup</h3>
+                        <p class="text-nature-600 text-sm leading-relaxed">Protecting vital water ecosystems by removing plastics and pollutants from local waterways.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="glass-card p-8 rounded-3xl group hover:-translate-y-2 transition-all duration-500 feature-card delay-300">
+                        <div class="w-14 h-14 bg-nature-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-earth-800 group-hover:text-white text-earth-800">
+                            <i data-lucide="bird" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold mb-3">Wildlife Protection</h3>
+                        <p class="text-nature-600 text-sm leading-relaxed">Creating safe habitats and advocating for the protection of vulnerable species in our regions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact" class="py-32 relative bg-nature-900 text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-20 parallax-bg mix-blend-overlay">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Texture" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6 text-nature-50">Our Impact So Far</h2>
+                    <p class="text-nature-200 max-w-2xl mx-auto text-lg">Every small action compounds into monumental change. Here is what we've achieved together.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12" id="counter-trigger">
+                    <div class="text-center">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-nature-300 mb-2 flex justify-center items-baseline">
+                            <span class="counter" data-target="15420">0</span><span class="text-3xl">+</span>
+                        </div>
+                        <p class="text-nature-100 font-medium tracking-wide text-sm uppercase">Trees Planted</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-nature-300 mb-2 flex justify-center items-baseline">
+                            <span class="counter" data-target="3200">0</span><span class="text-3xl">+</span>
+                        </div>
+                        <p class="text-nature-100 font-medium tracking-wide text-sm uppercase">Volunteers</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-nature-300 mb-2 flex justify-center items-baseline">
+                            <span class="counter" data-target="45">0</span>
+                        </div>
+                        <p class="text-nature-100 font-medium tracking-wide text-sm uppercase">Cities Impacted</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-nature-300 mb-2 flex justify-center items-baseline">
+                            <span class="counter" data-target="210">0</span><span class="text-3xl">+</span>
+                        </div>
+                        <p class="text-nature-100 font-medium tracking-wide text-sm uppercase">Cleanups Done</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 section-header">
+                    <div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-nature-900">Moments of Change</h2>
+                        <p class="text-nature-600 max-w-xl text-lg">Glimpses into the hard work and joy of our community restoring nature.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[300px]">
+                    <div class="md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden group relative gallery-item">
+                        <img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cleanup" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <p class="text-white font-medium text-lg">Community Beach Cleanup, 2025</p>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl overflow-hidden group relative gallery-item delay-100">
+                        <img src="https://images.unsplash.com/photo-1599598425947-33002620660b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Planting" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <p class="text-white font-medium">Urban Reforestation</p>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl overflow-hidden group relative gallery-item delay-200">
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Volunteers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <p class="text-white font-medium">Youth Volunteers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Form Section -->
+        <section id="join" class="py-32 px-6 bg-earth-100/50 relative">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-card rounded-[2.5rem] p-8 md:p-16 overflow-hidden relative shadow-xl shadow-nature-900/5 border border-nature-200/50">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-nature-300 rounded-full blur-[100px] opacity-30 -mr-20 -mt-20"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-earth-800 rounded-full blur-[100px] opacity-10 -ml-20 -mb-20"></div>
+                    
+                    <div class="relative z-10 grid md:grid-cols-2 gap-16">
+                        <div>
+                            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6 text-nature-900">Become a Guardian of Nature</h2>
+                            <p class="text-nature-600 mb-8 leading-relaxed">Join our growing network of volunteers. Whether you have an hour a week or a day a month, your contribution matters.</p>
+                            
+                            <ul class="space-y-4 text-nature-800">
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-nature-500 w-5 h-5"></i> Participate in local cleanups</li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-nature-500 w-5 h-5"></i> Learn sustainable practices</li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-nature-500 w-5 h-5"></i> Connect with like-minded people</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <form id="volunteer-form" class="space-y-5" action="thank_you.html" method="GET">
+                                <div class="space-y-1">
+                                    <label class="text-sm font-medium text-nature-800 ml-1">Full Name</label>
+                                    <input type="text" required class="w-full bg-white/60 border border-nature-200 focus:border-nature-500 rounded-xl px-4 py-3 outline-none transition-colors backdrop-blur-sm" placeholder="John Doe">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div class="space-y-1">
+                                        <label class="text-sm font-medium text-nature-800 ml-1">Email</label>
+                                        <input type="email" required class="w-full bg-white/60 border border-nature-200 focus:border-nature-500 rounded-xl px-4 py-3 outline-none transition-colors backdrop-blur-sm" placeholder="john@example.com">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-sm font-medium text-nature-800 ml-1">City</label>
+                                        <input type="text" required class="w-full bg-white/60 border border-nature-200 focus:border-nature-500 rounded-xl px-4 py-3 outline-none transition-colors backdrop-blur-sm" placeholder="New York">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-sm font-medium text-nature-800 ml-1">Why do you want to join?</label>
+                                    <textarea required rows="3" class="w-full bg-white/60 border border-nature-200 focus:border-nature-500 rounded-xl px-4 py-3 outline-none transition-colors backdrop-blur-sm resize-none" placeholder="I want to make a difference..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-nature-800 text-nature-50 py-4 rounded-xl font-medium hover:bg-nature-700 transition-all hover:shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
+                                    Submit Application
+                                    <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-nature-950 text-nature-200 py-16 px-6 border-t border-nature-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i data-lucide="leaf" class="text-nature-500"></i>
+                    <span class="font-serif font-semibold text-xl text-white tracking-tight">Soubhagya Green</span>
+                </a>
+                <p class="text-nature-400 max-w-sm text-sm leading-relaxed mb-6">
+                    Dedicated to protecting nature, cleaning our environment, and fostering a community of environmental stewards.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-nature-900 flex items-center justify-center hover:bg-nature-800 hover:text-white transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-nature-900 flex items-center justify-center hover:bg-nature-800 hover:text-white transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-nature-900 flex items-center justify-center hover:bg-nature-800 hover:text-white transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-medium mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#about" class="hover:text-nature-400 transition-colors">About Us</a></li>
+                    <li><a href="#impact" class="hover:text-nature-400 transition-colors">Our Impact</a></li>
+                    <li><a href="#gallery" class="hover:text-nature-400 transition-colors">Gallery</a></li>
+                    <li><a href="#join" class="hover:text-nature-400 transition-colors">Volunteer</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-medium mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-nature-500"></i>
+                        <span>123 Green Valley Road,<br>Eco District, CA 90210</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="mail" class="w-4 h-4 text-nature-500"></i>
+                        <span>hello@soubhagyagreen.org</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto pt-8 border-t border-nature-800/50 text-center text-sm text-nature-500 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 The Soubhagya Green Initiative. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
